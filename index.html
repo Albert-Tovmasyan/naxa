@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Աշակերտական խորհուրդ — Նմուշ (Գեղեցիկ դիզայն)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #0f172a; /* deep navy */
+      --bg-2: #07122b; /* darker */
+      --card: #e5e9f1;
+      --muted: #9aa6bd;
+      --accent-a: #60a5fa; /* sky */
+      --accent-b: #7c3aed; /* purple */
+      --accent-c: #ffb86b; /* warm */
+      --glass: rgba(255,255,255,0.04);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --maxw: 1150px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family: 'Inter', 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      background: radial-gradient(1200px 400px at 10% 10%, rgba(99,102,241,0.12), transparent 8%),
+                  radial-gradient(800px 300px at 90% 80%, rgba(96,165,250,0.08), transparent 8%),
+                  linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color:#E6EEF8;padding:36px 20px;display:flex;justify-content:center;align-items:flex-start;
+    }
+    .container{width:100%;max-width:var(--maxw)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent-b),var(--accent-a));box-shadow:0 10px 30px rgba(124,58,237,0.18);font-weight:700;color:white;font-size:20px}
+    .brand h1{margin:0;font-size:18px}
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a:hover{color:white;background:rgba(255,255,255,0.03)}
+    .cta{background:linear-gradient(90deg,var(--accent-a),var(--accent-b));padding:10px 16px;border-radius:12px;color:white;text-decoration:none;font-weight:700;box-shadow:0 12px 30px rgba(124,58,237,0.16)}
+    .hero{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));padding:22px;border-radius:var(--radius-lg);display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 20px 50px rgba(2,6,23,0.5);border:1px solid rgba(255,255,255,0.03)}
+    .hero-left h2{margin:0;font-size:22px}
+    .hero-left p{margin:8px 0 0;color:var(--muted)}
+    .hero-actions{display:flex;gap:10px}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:12px;color:var(--muted);font-weight:600}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0}
+    /* Team grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,0.03);transition:transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s}
+    .card:hover{transform:translateY(-10px) scale(1.01);box-shadow:0 30px 60px rgba(2,6,23,0.5)}
+    .avatar{width:84px;height:84px;border-radius:12px;overflow:hidden;flex-shrink:0;position:relative;box-shadow:0 10px 30px rgba(124,58,237,0.12)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .6s ease}
+    .card:hover .avatar img{transform:scale(1.06)}
+    .meta h3{margin:0;font-size:16px}
+    .meta p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .role{margin-top:10px;display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(96,165,250,0.12), rgba(124,58,237,0.12));color:var(--accent-c);font-weight:700;font-size:12px}
+    /* image overlay button */
+    .img-actions{margin-left:auto}
+    .view-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:10px;color:var(--muted);font-weight:700}
+    .view-btn:hover{color:white}
+    /* Events */
+    .events{display:flex;gap:14px;flex-wrap:wrap}
+    .event{flex:1;min-width:220px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    /* footer */
+    footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+    /* responsive */
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){header{flex-direction:column;align-items:flex-start} .grid{grid-template-columns:1fr} .avatar{width:64px;height:64px}}
+    /* small utilities */
+    .muted{color:var(--muted)}
+    /* subtle entrance animation */
+    .card, .hero, .event{opacity:0;transform:translateY(10px);animation:rise .6s forwards}
+    .card:nth-child(1){animation-delay:.06s}
+    .card:nth-child(2){animation-delay:.12s}
+    .card:nth-child(3){animation-delay:.18s}
+    .card:nth-child(4){animation-delay:.24s}
+    .card:nth-child(5){animation-delay:.30s}
+    .card:nth-child(6){animation-delay:.36s}
+    @keyframes rise{to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">ԱԽ</div>
+        <div>
+          <h1>Աշակերտական խորհուրդ</h1>
+          <p>Ձեր դպրոցի ներդաշնակ թիմը</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#">Գլխավոր</a>
+
+      </nav>
+    </header>
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Բարի գալուստ մեր աշակերտական խորհրդի պաշտոնական էջ</h2>
+        <p class="muted">Ծանոթացեք թիմին</p>
+      </div>
+      <div class="hero-actions">
+
+      </div>
+    </section>
+    <section id="team">
+      <div class="section-title">
+        <h2 style="margin:0">Մեր թիմը</h2>
+        <div class="muted">Տեսեք թիմակիցների նկարներով և կարճ ինֆոներով</div>
+      </div>
+      <div class="grid">
+        <!-- Keep the same cards — images can be replaced -->
+        <article class="card">
+          <div class="avatar"><img src="IMG-20250910-WA0052.jpg" alt="Նարեկ"></div>
+          <div class="meta">
+            <h3>Նարեկ Սարգսյան</h3>
+            <p class="muted">11-րդ դասարան — Նախագահ</p>
+            <div class="role">Նախագահ</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="avatar"><img src="IMG-20250910-WA0059.jpg" alt="Մարի"></div>
+          <div class="meta">
+            <h3>Մարի Մաթևոսյան</h3>
+            <p class="muted">11-րդ դասարան — Միջոցառումների պատասխանատու</p>
+            <div class="role">Միջոցառումներ</div>
+          </div>
+
+        </article>
+        <article class="card">
+          <div class="avatar"><img src="IMG-20250708-WA0044[1].jpg" alt="Ալբերտ"></div>
+          <div class="meta">
+            <h3>Ալբերտ Թովմասյան</h3>
+            <p class="muted">11-րդ դասարան — Տեխնիկական աջակցություն</p>
+            <div class="role">Տեխնիկ</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="avatar"><img src="IMG-20250910-WA0058.jpg" alt="Քաթրին"></div>
+          <div class="meta">
+            <h3>Քաթրին Աբրահամյան</h3>
+            <p class="muted">11-րդ դասարան — գովազդի պատասխանատու</p>
+            <div class="role">Գործողություններ</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="avatar"><img src="IMG-20250910-WA0047.jpg" alt="Էլեն"></div>
+          <div class="meta">
+            <h3>Էլեն Էսմաեիլզադեհ</h3>
+            <p class="muted">11-րդ — Դիզայներ</p>
+            <div class="role">PR</div>
+          </div>
+
+      </div>
+    </section>
+    
+    <footer>
+      © «Աշակերտական խորհուրդ» — Դիզայնը կարելի է հարմարեցնել ձեր դպրոցին
+    </footer>
+  </div>
+</body>
+</html>
